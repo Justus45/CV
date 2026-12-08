@@ -1,0 +1,11 @@
+{
+  "name": "justus-portfolio",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i css/input.css -o css/style.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i css/input.css -o css/style.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

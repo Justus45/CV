@@ -1,360 +1,267 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/cvtyyli.css">
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="icon" href="images/fav.png" type="image/x-icon">
+    <script>
+  (function () {
+    var d = document.documentElement, th, l;
+    try { th = localStorage.getItem('jp-theme'); l = localStorage.getItem('jp-lang'); } catch (e) {}
+    if (!th) th = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    if (!l) l = ((navigator.language || 'fi') + '').toLowerCase().indexOf('fi') === 0 ? 'fi' : 'en';
+    d.setAttribute('data-theme', th);
+    d.setAttribute('lang', l);
+    if (l === 'en') d.className += ' i18n-pending';
+  })();
+</script>
     <title>Justus Putkonen — Portfolio</title>
+    <meta name="description" content="Justus Putkonen on ohjelmistokehittäjäopiskelija, joka rakentaa selkeitä ja toimivia web-käyttöliittymiä. Tutustu projekteihin ja osaamiseen.">
+    <meta name="theme-color" content="#F6F9F8">
+    <link rel="icon" href="images/fav.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <nav>
-        <div class="container">
-            <div class="logo">JP</div>
+<body data-title-key="title.index" data-desc-key="desc.index">
+    <a class="skip-link" href="#main" data-i18n="skip">Siirry sisältöön</a>
+    <div id="progress" aria-hidden="true"></div>
+
+    <nav class="site-nav" aria-label="Päävalikko" data-i18n-aria="nav.main">
+        <div class="container-x flex h-[68px] items-center justify-between gap-4">
+            <a class="logo" href="#home" aria-label="Justus Putkonen">JP</a>
             <ul id="navMenu">
-                <li><a href="#home">Etusivu</a></li>
-                <li><a href="#projects">Projektit</a></li>
-                <li><a href="#skills">Osaaminen</a></li>
-                <li><a href="#contact">Yhteystiedot</a></li>
-                <li><a href="tietoja.html">Tietoja minusta</a></li>
+                <li><a href="#home" data-i18n="nav.home">Etusivu</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projektit</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Osaaminen</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Yhteystiedot</a></li>
+                <li><a href="tietoja.html" data-i18n="nav.about">Tietoja minusta</a></li>
             </ul>
-            <div style="display:flex;align-items:center;gap:12px;">
-                <button class="menu-toggle" id="menuToggle" aria-label="Avaa valikko">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            <div class="flex items-center gap-2">
+                <div class="lang" role="group" aria-label="Kieli" data-i18n-aria="nav.lang">
+                    <span class="lang-thumb" aria-hidden="true"></span>
+                    <button type="button" data-lang="fi" aria-pressed="true" lang="fi" aria-label="Suomi">FI</button>
+                    <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+                </div>
+                <button type="button" class="icon-btn theme-toggle" id="themeToggle" title="Vaihda teema" aria-label="Vaihda teema" data-i18n-title="nav.theme" data-i18n-aria="nav.theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 </button>
-                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Vaihda teema" aria-label="Vaihda teema"></button>
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="nav.menu">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <header id="home">
-        <div class="container hero-grid">
-            <div class="hero-text">
-                <p class="hero-tag">// Justus45.git</p>
-                <h1>Justus Putkonen</h1>
-                <p class="role">Web Developer &amp; Designer<span class="cursor" aria-hidden="true"></span></p>
-                <div class="about">
-                    <p>Olen 18-vuotias ohjelmistokehittäjäopiskelija Savon ammattiopistosta. Intohimonani on rakentaa selkeitä, toimivia ja visuaalisesti viimeisteltyjä käyttöliittymiä.</p>
-                    <p>Tulen erikoistumaan opinnoissani nykyaikaisiin web-teknologioihin ja käyttöliittymäsuunnitteluun. Nautin siitä, kun saan luoda ratkaisuja, jotka eivät ainoastaan näytä hyviltä, vaan myös toimivat luotettavasti ja tarjoavat käyttäjälle sujuvan kokemuksen.</p>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="window-frame">
-                    <div class="window-bar">
-                        <span></span><span></span><span></span>
+    <main id="main">
+        <header class="pt-12 md:pt-20" id="home">
+            <div class="container-x">
+                <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
+                    <div>
+                        <p class="hero-status mb-7" data-seq style="--d:0"><span data-i18n="hero.status">Avoin uusille mahdollisuuksille</span></p>
+                        <h1 class="mb-5 text-[3.4rem] font-extrabold leading-[1] tracking-tight sm:text-7xl lg:text-[5.4rem]" data-seq style="--d:1" aria-label="Justus Putkonen"><span class="block" aria-hidden="true">Justus</span><span class="block text-accent" aria-hidden="true">Putkonen</span></h1>
+                        <p class="mb-7 flex min-h-[1.8em] items-center text-lg font-semibold text-ink sm:text-xl" data-seq style="--d:2">
+                            <span class="sr-only" data-i18n="hero.role">Web Developer &amp; Designer</span>
+                            <span class="role-line" aria-hidden="true"><span id="typed">Web Developer &amp; Designer</span><span class="cursor"></span></span>
+                        </p>
+                        <div class="space-y-4" data-seq style="--d:3">
+                            <p class="max-w-[58ch] text-[1.06rem]" data-i18n="hero.p1">Olen 18-vuotias ohjelmistokehittäjäopiskelija Savon ammattiopistosta. Intohimonani on rakentaa selkeitä, toimivia ja visuaalisesti viimeisteltyjä käyttöliittymiä.</p>
+                            <p class="max-w-[58ch] text-[1.06rem]" data-i18n="hero.p2">Tulen erikoistumaan opinnoissani nykyaikaisiin web-teknologioihin ja käyttöliittymäsuunnitteluun. Nautin siitä, kun saan luoda ratkaisuja, jotka eivät ainoastaan näytä hyviltä, vaan myös toimivat luotettavasti ja tarjoavat käyttäjälle sujuvan kokemuksen.</p>
+                        </div>
+                        <div class="mt-8 flex flex-wrap gap-3" data-seq style="--d:4">
+                            <a class="btn btn--primary" href="#projects"><span data-i18n="hero.cta.projects">Katso projektit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+                            <a class="btn btn--ghost" href="#contact"><span data-i18n="hero.cta.contact">Ota yhteyttä</span></a>
+                        </div>
                     </div>
-                    <img src="images/justus.jpeg" alt="Justus Putkonen">
+                    <div class="relative order-first mx-auto w-full max-w-[16rem] sm:max-w-sm lg:order-none lg:max-w-md" data-seq style="--d:2">
+                        <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-accent/15" aria-hidden="true"></div>
+                        <div class="tilt">
+                            <div class="tilt-inner">
+                                <img class="photo" src="images/justus.jpeg" alt="Justus Putkonen" data-i18n-alt="hero.photoAlt" width="880" height="1100">
+                                <div class="hero-chip hero-chip--a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span data-i18n="hero.chip.school">Savon ammattiopisto</span></div>
+                                <div class="hero-chip hero-chip--b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-i18n="hero.chip.focus">Web &amp; käyttöliittymät</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <dl class="mt-16 grid divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0" data-seq style="--d:5">
+                    <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="6" data-count-projects>6</strong><span class="text-[.95rem] text-muted" data-i18n="facts.projects">projektia</span></div>
+                    <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="21">21</strong><span class="text-[.95rem] text-muted" data-i18n="facts.weeks">viikkoa työelämäkokemusta</span></div>
+                    <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="14">14</strong><span class="text-[.95rem] text-muted" data-i18n="facts.tools">teknologiaa ja työkalua</span></div>
+                </dl>
+            </div>
+        </header>
+
+        <section class="pt-24 md:pt-32" id="projects">
+            <div class="container-x">
+                <div class="section-head">
+                    <h2 class="section-title" data-i18n="sec.projects">Projektit</h2>
+                    <p class="section-lead" data-i18n="sec.projects.lead">Asiakastöitä ja koulun järjestelmäprojekteja. Avaa projekti nähdäksesi lisää.</p>
+                </div>
+                <div class="grid gap-7" data-projects="featured" data-limit="2"></div>
+                <noscript><span class="noscript-note">Projektit näytetään JavaScriptillä. Ota JavaScript käyttöön tai katso projektit <a href="https://github.com/Justus45" class="project-link">GitHubista</a>.</span></noscript>
+                <div class="mt-10 flex justify-center">
+                    <a href="projektit.html" class="btn btn--ghost"><span data-i18n="projects.all">Näytä kaikki projektit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
                 </div>
             </div>
-        </div>
-    </header>
+        </section>
 
-    <div class="container">
-
-        <h2 class="section-title" id="projects">projektit</h2>
-        <div class="projects-grid">
-            <article class="project-card">
-                <div class="project-media">
-                    <img src="images/huolto.png" alt="Kallantien autohuolto -verkkosivun näkymä">
+        <section class="pt-24 md:pt-32" id="skills">
+            <div class="container-x">
+                <div class="section-head">
+                    <h2 class="section-title" data-i18n="sec.skills">Osaaminen</h2>
+                    <p class="section-lead" data-i18n="sec.skills.lead">Teknologiat ja työkalut, joiden parissa työskentelen.</p>
                 </div>
-                <div class="project-body">
-                    <h3>Kallantien autohuolto</h3>
-                    <p>Toteutettu oppilastyönä yritykselle. Ensimmäinen asiakastyöni.</p>
-                    <a href="https://kallantienautohuolto.fi/" target="_blank" rel="noopener" class="project-link">
-                        Avaa projekti
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                <div class="chips mb-7" role="group" aria-label="Suodata osaamista" data-i18n-aria="skills.filter">
+                    <button type="button" class="chip" data-skill-filter="all" aria-pressed="true" data-i18n="skills.all">Kaikki</button>
+                    <button type="button" class="chip" data-skill-filter="lang" aria-pressed="false" data-i18n="skills.langs">Kielet &amp; merkkauskielet</button>
+                    <button type="button" class="chip" data-skill-filter="tool" aria-pressed="false" data-i18n="skills.tools">Työkalut &amp; ympäristöt</button>
+                </div>
+                <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4">
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#f7df1e"/><text x="12.5" y="19" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222" text-anchor="middle">JS</text></svg><span>JavaScript</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l1.7 18.5L12 22.5l7.3-2L21 2z" fill="#e34f26"/><path d="M12 4v16.7l5.6-1.6L19.1 4z" fill="#ef652a"/><text x="12" y="16" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text></svg><span>HTML</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l1.7 18.5L12 22.5l7.3-2L21 2z" fill="#1572b6"/><path d="M12 4v16.7l5.6-1.6L19.1 4z" fill="#33a9dc"/><text x="12" y="16" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text></svg><span>CSS</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0b1b2b"/><path transform="translate(3.1 3.6) scale(.74)" d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624C10.337,13.382,8.976,12,6.001,12z" fill="#38bdf8"/></svg><span>Tailwind CSS</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#20232a"/><g fill="none" stroke="#61dafb" stroke-width="1.1"><ellipse cx="12" cy="12" rx="9.3" ry="3.6"/><ellipse cx="12" cy="12" rx="9.3" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.3" ry="3.6" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.7" fill="#61dafb"/></svg><span>React</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="11.5" ry="7" fill="#777bb4"/><text x="12" y="15.3" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">php</text></svg><span>PHP</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6z" fill="#336791"/><ellipse cx="12" cy="6" rx="8" ry="3" fill="#5b93c0"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg><span>SQL</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0f766e"/><path d="M9 6c-2 0-2.5 1-2.5 2.5v1.5c0 1-.8 2-1.8 2 1 0 1.8 1 1.8 2v1.5C6.5 17 7 18 9 18M15 6c2 0 2.5 1 2.5 2.5v1.5c0 1 .8 2 1.8 2-1 0-1.8 1-1.8 2v1.5c0 1.5-.5 2.5-2.5 2.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="#fff"/></svg><span data-i18n="skill.api">API-rajapinnat</span></li>
+                    <li class="skill-tile" data-group="lang"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="4" fill="#3776ab"/><rect x="10" y="10" width="12" height="12" rx="4" fill="#ffd43b"/><circle cx="6.5" cy="6" r="1.2" fill="#fff"/><circle cx="17.5" cy="18" r="1.2" fill="#3776ab"/></svg><span>Python</span></li>
+                    <li class="skill-tile" data-group="tool"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(45 12 12)" fill="#f05032"/><circle cx="9.5" cy="9" r="1.6" fill="#fff"/><circle cx="9.5" cy="15.5" r="1.6" fill="#fff"/><circle cx="15" cy="12.2" r="1.6" fill="#fff"/><path d="M9.5 10.5v3.5M9.5 12.2H15" stroke="#fff" stroke-width="1.3" fill="none"/></svg><span>Git</span></li>
+                    <li class="skill-tile" data-group="tool"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#007acc"/><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Visual Studio Code</span></li>
+                    <li class="skill-tile" data-group="tool"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#5c2d91"/><path d="M6 12c0-2.2 1.4-3.5 3-3.5 3 0 3.5 7 6 7 1.6 0 3-1.3 3-3.5S16.6 8.5 15 8.5c-2.5 0-3 7-6 7-1.6 0-3-1.3-3-3.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span>Visual Studio</span></li>
+                    <li class="skill-tile" data-group="tool"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#2b2b2b"/><path d="M12 4l5 9-5 7-5-7z" fill="#fff"/><circle cx="12" cy="12.5" r="1.4" fill="#2b2b2b"/><path d="M12 13.5V20" stroke="#2b2b2b" stroke-width="1.2"/></svg><span>Inkscape</span></li>
+                    <li class="skill-tile" data-group="tool"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#21759b"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="#fff" stroke-width="1"/><path d="M5.5 8.5l3.2 8.5 2.1-6.2L13 17l3.3-8.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WordPress</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="pt-24 md:pt-32" id="contact">
+            <div class="container-x">
+                <div class="section-head">
+                    <h2 class="section-title" data-i18n="sec.contact">Ota yhteyttä</h2>
+                    <p class="section-lead" data-i18n="sec.contact.lead">Kerro, mitä sinulla on mielessä — vastaan mahdollisimman pian.</p>
+                </div>
+                <div class="grid overflow-hidden rounded-3xl border border-line bg-surface shadow-card lg:grid-cols-[.85fr_1.15fr]">
+                    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+                    <script type="text/javascript">
+                       (function(){
+                          emailjs.init({ publicKey: "WHMAfkRIsMHpu0h48" });
+                       })();
+                    </script>
+                    <div class="contact-intro bg-accent p-8 text-on sm:p-10">
+                        <p class="mb-8 text-lg font-medium !text-on" data-i18n="contact.intro">Kiinnostuitko? Jätä viesti alle, niin otan yhteyttä mahdollisimman pian!</p>
+                        <div class="flex flex-col items-start gap-3">
+                            <h3 class="text-sm font-semibold !text-on/80" data-i18n="contact.direct">Tai ota yhteyttä suoraan</h3>
+                            <button type="button" class="direct-link" data-copy-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span data-i18n="contact.copy">Kopioi sähköposti</span></button>
+                            <a class="direct-link" href="https://github.com/Justus45" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg><span>GitHub</span></a>
+                        </div>
+                    </div>
+
+                    <div class="p-8 sm:p-10">
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="grid gap-x-5 sm:grid-cols-2">
+                                <div class="mb-5">
+                                    <label for="name" data-i18n="form.name">Nimi *</label>
+                                    <input class="field" type="text" id="name" name="name" required placeholder="Nimesi" data-i18n-ph="form.name.ph" autocomplete="name">
+                                </div>
+                                <div class="mb-5">
+                                    <label for="email" data-i18n="form.email">Sähköposti *</label>
+                                    <input class="field" type="email" id="email" name="email" required placeholder="esimerkki@email.com" data-i18n-ph="form.email.ph" autocomplete="email">
+                                </div>
+                            </div>
+                            <div class="mb-5">
+                                <label for="subject" data-i18n="form.subject">Aihe</label>
+                                <input class="field" type="text" id="subject" name="subject" placeholder="Aihe tai syy yhteydenottoon" data-i18n-ph="form.subject.ph">
+                            </div>
+                            <div class="mb-5">
+                                <label for="message" data-i18n="form.message">Viesti *</label>
+                                <textarea class="field" id="message" name="message" rows="6" required placeholder="Kirjoita viestisi tähän..." data-i18n-ph="form.message.ph"></textarea>
+                            </div>
+                            <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+                            <button type="submit" class="submit-btn" id="submitBtn" onclick="sendEmail(event)">
+                                <span id="submitBtnText" data-i18n="form.send">Lähetä viesti</span>
+                            </button>
+                        </form>
+
+                        <div class="success-message" id="successMessage">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <h3 data-i18n="form.success.title">Viesti lähetetty!</h3>
+                            <p data-i18n="form.success.text">Kiitos yhteydenotosta. Vastaan sinulle mahdollisimman pian.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-32 border-t border-line bg-surface2">
+        <div class="container-x grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-14">
+            <div>
+                <h3 class="mb-4 text-base font-bold">Justus Putkonen</h3>
+                <p class="max-w-sm text-[.95rem]" data-i18n="footer.about">Tieto- ja viestintätekniikan opiskelija, joka on kiinnostunut web-kehityksestä ja ohjelmoinnista. Olen etsimässä mahdollisuuksia oppia ja kasvaa alan ammattilaiseksi.</p>
+            </div>
+            <div>
+                <h3 class="mb-4 text-base font-bold" data-i18n="footer.social">Sosiaalinen media</h3>
+                <div class="flex flex-col gap-3">
+                    <a href="https://github.com/Justus45" class="social-link" target="_blank" rel="noopener">
+                        <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span><span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/yourusername" class="social-link" target="_blank" rel="noopener">
+                        <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></span><span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:justusit3@gmail.com" class="social-link">
+                        <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></span><span data-i18n="footer.email">Sähköposti</span>
                     </a>
                 </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-media">
-                    <img src="images/kalenteri.png" alt="Huoltovaraus­kalenterin näkymä">
-                </div>
-                <div class="project-body">
-                    <h3>Huoltovaraus­kalenteri</h3>
-                    <p>Huoltovarauskalenteri, joka on toteutettu oppilastyönä yritykselle. Ensimmäinen asiakastyöni.</p>
-                    <a href="https://github.com/Justus45/kalenteri" target="_blank" rel="noopener" class="project-link">
-                        Avaa projekti
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-                </div>
-            </article>
-                </div>
-
-        <div class="projects-more">
-            <a href="projektit.html" class="btn-more">
-                Näytä kaikki projektit
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-        </div>
-    
-
-      <h2 class="section-title" id="skills">osaaminen</h2>
-<div class="skills-panel">
-  <div class="skills-col">
-    <h3>Kielet &amp; merkkauskielet</h3>
-    <ul class="skill-list">
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect width="24" height="24" rx="4" fill="#f7df1e"/>
-          <text x="12.5" y="19" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222" text-anchor="middle">JS</text>
-        </svg>
-        JavaScript
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 2l1.7 18.5L12 22.5l7.3-2L21 2z" fill="#e34f26"/>
-          <path d="M12 4v16.7l5.6-1.6L19.1 4z" fill="#ef652a"/>
-          <text x="12" y="16" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-        </svg>
-        HTML
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 2l1.7 18.5L12 22.5l7.3-2L21 2z" fill="#1572b6"/>
-          <path d="M12 4v16.7l5.6-1.6L19.1 4z" fill="#33a9dc"/>
-          <text x="12" y="16" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-        </svg>
-        CSS
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <ellipse cx="12" cy="12" rx="11.5" ry="7" fill="#777bb4"/>
-          <text x="12" y="15.3" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">php</text>
-        </svg>
-        PHP
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6z" fill="#336791"/>
-          <ellipse cx="12" cy="6" rx="8" ry="3" fill="#5b93c0"/>
-          <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
-        </svg>
-        SQL
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#0f766e"/>
-          <path d="M9 6c-2 0-2.5 1-2.5 2.5v1.5c0 1-.8 2-1.8 2 1 0 1.8 1 1.8 2v1.5C6.5 17 7 18 9 18M15 6c2 0 2.5 1 2.5 2.5v1.5c0 1 .8 2 1.8 2-1 0-1.8 1-1.8 2v1.5c0 1.5-.5 2.5-2.5 2.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="12" cy="12" r="1.2" fill="#fff"/>
-        </svg>
-        API-rajapinnat
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2" y="2" width="12" height="12" rx="4" fill="#3776ab"/>
-          <rect x="10" y="10" width="12" height="12" rx="4" fill="#ffd43b"/>
-          <circle cx="6.5" cy="6" r="1.2" fill="#fff"/>
-          <circle cx="17.5" cy="18" r="1.2" fill="#3776ab"/>
-        </svg>
-        Python
-      </li>
-
-    </ul>
-  </div>
-
-  <div class="skills-col">
-    <h3>Työkalut &amp; ympäristöt</h3>
-    <ul class="skill-list">
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(45 12 12)" fill="#f05032"/>
-          <circle cx="9.5" cy="9" r="1.6" fill="#fff"/>
-          <circle cx="9.5" cy="15.5" r="1.6" fill="#fff"/>
-          <circle cx="15" cy="12.2" r="1.6" fill="#fff"/>
-          <path d="M9.5 10.5v3.5M9.5 12.2H15" stroke="#fff" stroke-width="1.3" fill="none"/>
-        </svg>
-        Git
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#007acc"/>
-          <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Visual Studio Code
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#5c2d91"/>
-          <path d="M6 12c0-2.2 1.4-3.5 3-3.5 3 0 3.5 7 6 7 1.6 0 3-1.3 3-3.5S16.600 8.500 15 8.500c-2.500 0-3 7-6 7-1.600 0-3-1.300-3-3.500z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        Visual Studio
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#2b2b2b"/>
-          <path d="M12 4l5 9-5 7-5-7z" fill="#fff"/>
-          <circle cx="12" cy="12.5" r="1.4" fill="#2b2b2b"/>
-          <path d="M12 13.5V20" stroke="#2b2b2b" stroke-width="1.2"/>
-        </svg>
-        Inkscape
-      </li>
-
-      <li>
-        <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#21759b"/>
-          <circle cx="12" cy="12" r="9.2" fill="none" stroke="#fff" stroke-width="1"/>
-          <path d="M5.500 8.500l3.200 8.500 2.100-6.200L13 17l3.300-8.500" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        WordPress
-      </li>
-
-    </ul>
-  </div>
-</div>
-
-        <h2 class="section-title" id="contact">ota yhteyttä</h2>
-        <div class="contact-section">
-            <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-            <script type="text/javascript">
-               (function(){
-                  emailjs.init({ publicKey: "WHMAfkRIsMHpu0h48" });
-               })();
-            </script>
-            <div class="contact-intro">
-                <p>Kiinnostuitko? Jätä viesti alle, niin otan yhteyttä mahdollisimman pian!</p>
             </div>
-
-            <form class="contact-form" id="contactForm" novalidate>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="name">Nimi *</label>
-                        <input type="text" id="name" name="name" required placeholder="Nimesi">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Sähköposti *</label>
-                        <input type="email" id="email" name="email" required placeholder="esimerkki@email.com">
-                    </div>
+            <div>
+                <h3 class="mb-4 text-base font-bold" data-i18n="footer.links">Pikalinkit</h3>
+                <div class="quick-links flex flex-col gap-2.5">
+                    <a href="index.html#home" data-i18n="nav.home">Etusivu</a>
+                    <a href="index.html#projects" data-i18n="nav.projects">Projektit</a>
+                    <a href="index.html#skills" data-i18n="nav.skills">Osaaminen</a>
+                    <a href="index.html#contact" data-i18n="nav.contact">Yhteystiedot</a>
+                    <a href="tietoja.html" data-i18n="nav.about">Tietoja minusta</a>
                 </div>
-                <div class="form-group">
-                    <label for="subject">Aihe</label>
-                    <input type="text" id="subject" name="subject" placeholder="Aihe tai syy yhteydenottoon">
-                </div>
-                <div class="form-group">
-                    <label for="message">Viesti *</label>
-                    <textarea id="message" name="message" rows="6" required placeholder="Kirjoita viestisi tähän..."></textarea>
-                </div>
-                <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
-                <button type="submit" class="submit-btn" id="submitBtn" onclick="sendEmail(event)">
-                    <span id="submitBtnText">Lähetä viesti</span>
-                </button>
-            </form>
-
-            <div class="success-message" id="successMessage">
-                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <h3>Viesti lähetetty!</h3>
-                <p>Kiitos yhteydenotosta. Vastaan sinulle mahdollisimman pian.</p>
             </div>
         </div>
+        <div class="container-x border-t border-line py-6">
+            <p class="text-sm text-faint">&copy; <span id="year">2026</span> Justus Putkonen. <span data-i18n="footer.rights">Kaikki oikeudet pidätetään.</span></p>
+        </div>
+    </footer>
 
-    </div>
-
-<footer>
-  <div class="footer-content">
-      <div class="footer-section">
-          <h3>Justus Putkonen</h3>
-          <p>Tieto- ja viestintätekniikan opiskelija, joka on kiinnostunut web-kehityksestä ja ohjelmoinnista. Olen etsimässä mahdollisuuksia oppia ja kasvaa alan ammattilaiseksi.</p>
-      </div>
-      <div class="footer-section">
-          <h3>Sosiaalinen media</h3>
-          <div class="social-links">
-              <a href="https://github.com/Justus45" class="social-link" target="_blank">
-                  <div class="social-icon">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                      </svg>
-                  </div>
-                  <span>GitHub</span>
-              </a>
-              <a href="https://linkedin.com/in/yourusername" class="social-link" target="_blank">
-                  <div class="social-icon">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                      </svg>
-                  </div>
-                  <span>LinkedIn</span>
-              </a>
-              <a href="mailto:justusit3@gmail.com" class="social-link">
-                  <div class="social-icon">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
-                      </svg>
-                  </div>
-                  <span>Sähköposti</span>
-              </a>
-          </div>
-      </div>
-      <div class="footer-section">
-          <h3>Pikalinkit</h3>
-          <div class="quick-links">
-              <a href="#home">Etusivu</a>
-              <a href="#projects">Projektit</a>
-              <a href="#skills">Osaaminen</a>
-              <a href="#contact">Yhteystiedot</a>
-              <a href="tietoja.html">Tietoja minusta</a>
-          </div>
-      </div>
-  </div>
-  <div class="footer-bottom">
-      <p>&copy; 2026 Justus Putkonen. Kaikki oikeudet pidätetään.</p>
-  </div>
-</footer>
+    <button type="button" class="icon-btn" id="toTop" aria-label="Takaisin ylös" data-i18n-aria="footer.top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+    <dialog id="projectDialog" class="project-dialog" aria-labelledby="pdTitle">
+        <div class="pd-shell">
+            <button type="button" class="icon-btn pd-close" id="pdClose" aria-label="Sulje" data-i18n-aria="dialog.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            <div class="pd-media">
+                <div class="media-bar" aria-hidden="true"><span class="media-url" id="pdUrl"></span></div>
+                <div class="pd-shot"><img id="pdImg" src="" alt=""></div>
+            </div>
+            <div class="pd-body">
+                <span id="pdBadge" class="badge"></span>
+                <h2 id="pdTitle"></h2>
+                <p id="pdText"></p>
+                <ul class="tags" id="pdTags"></ul>
+                <div class="project-actions" id="pdActions"></div>
+                <div class="pd-spacer"></div>
+                <div class="pd-nav">
+                    <button type="button" class="icon-btn" id="pdPrev" aria-label="Edellinen projekti" data-i18n-aria="dialog.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <span id="pdCount"></span>
+                    <button type="button" class="icon-btn" id="pdNext" aria-label="Seuraava projekti" data-i18n-aria="dialog.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <script src="js/i18n.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/site.js"></script>
 
     <script>
-        // Burgeri-valikko
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        menuToggle.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
-            menuToggle.classList.toggle('open');
-        });
-
-        // Sulje valikko kun linkkiä klikataan
-        document.querySelectorAll('#navMenu a').forEach(link => {
-            link.addEventListener('click', function() {
-                navMenu.classList.remove('active');
-                menuToggle.classList.remove('open');
-
-                // Smooth scroll ankkurilinkeille
-                const href = this.getAttribute('href');
-                if (href.startsWith('#')) {
-                    const target = document.querySelector(href);
-                    if (target) {
-                        const offset = 80;
-                        const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
-                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-                    }
-                }
-            });
-        });
-
-        // Sulje valikko klikatessa sen ulkopuolella
-        document.addEventListener('click', function(e) {
-            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-                navMenu.classList.remove('active');
-                menuToggle.classList.remove('open');
-            }
-        });
-
-        // Sähköposti lähetys (EmailJS)
         function sendEmail(event) {
             event.preventDefault();
 
@@ -376,7 +283,7 @@
             };
 
             btn.disabled = true;
-            btnText.textContent = 'Lähetetään...';
+            btnText.textContent = jpText('form.sending', 'Lähetetään...');
             note.textContent = '';
             note.classList.remove('form-note--error');
 
@@ -387,38 +294,17 @@
                 })
                 .catch(() => {
                     btn.disabled = false;
-                    btnText.textContent = 'Lähetä viesti';
-                    note.textContent = 'Viestiä ei saatu lähetettyä. Yritä hetken kuluttua uudelleen.';
+                    btnText.textContent = jpText('form.send', 'Lähetä viesti');
+                    note.textContent = jpText('form.error', 'Viestiä ei saatu lähetettyä. Yritä hetken kuluttua uudelleen.');
                     note.classList.add('form-note--error');
                 });
         }
 
-        let isBlueTheme = false;
-
-        function toggleTheme() {
-            isBlueTheme = !isBlueTheme;
-            const body = document.body;
-            const btn = document.getElementById('themeToggle');
-
-            if (isBlueTheme) {
-                body.classList.add('theme-blue');
-                btn.classList.add('active');
-            } else {
-                body.classList.remove('theme-blue');
-                btn.classList.remove('active');
-            }
-
-            localStorage.setItem('theme', isBlueTheme ? 'blue' : 'red');
+        function jpText(key, fallback) {
+            return (window.jpT && window.jpT(key)) || fallback;
         }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const saved = localStorage.getItem('theme');
-            // Tumma teema on oletuksena, ellei käyttäjä ole valinnut vaaleaa.
-            if (saved !== 'red') {
-                isBlueTheme = false;
-                toggleTheme();
-            }
-        });
     </script>
+</body>
+</html>
 </body>
 </html>
