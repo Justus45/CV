@@ -86,7 +86,7 @@
                 </div>
 
                 <dl class="mt-16 grid divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0" data-seq style="--d:5">
-                    <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="6" data-count-projects>6</strong><span class="text-[.95rem] text-muted" data-i18n="facts.projects">projektia</span></div>
+                    <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="9" data-count-projects>9</strong><span class="text-[.95rem] text-muted" data-i18n="facts.projects">projektia</span></div>
                     <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="21">21</strong><span class="text-[.95rem] text-muted" data-i18n="facts.weeks">viikkoa työelämäkokemusta</span></div>
                     <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="14">14</strong><span class="text-[.95rem] text-muted" data-i18n="facts.tools">teknologiaa ja työkalua</span></div>
                 </dl>
@@ -246,6 +246,7 @@
                 <span id="pdBadge" class="badge"></span>
                 <h2 id="pdTitle"></h2>
                 <p id="pdText"></p>
+                <div id="pdMore" class="space-y-3 text-[.95rem]" hidden></div>
                 <ul class="tags" id="pdTags"></ul>
                 <div class="project-actions" id="pdActions"></div>
                 <div class="pd-spacer"></div>
@@ -262,6 +263,7 @@
     <script src="js/site.js"></script>
 
     <script>
+        // Sähköposti lähetys (EmailJS)
         function sendEmail(event) {
             event.preventDefault();
 
@@ -299,7 +301,6 @@
                     note.classList.add('form-note--error');
                 });
         }
-
         function jpText(key, fallback) {
             return (window.jpT && window.jpT(key)) || fallback;
         }

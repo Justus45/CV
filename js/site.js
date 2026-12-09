@@ -14,6 +14,7 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ei tallennusta */ }
     }
   };
+
   var lang = root.getAttribute('lang') === 'en' ? 'en' : 'fi';
 
   function t(key, vars) {
@@ -136,6 +137,9 @@
     }
   }
 
+  /* ---------------------------------------------------------
+     PROJEKTIT
+     --------------------------------------------------------- */
   var PROJECTS = window.PROJECTS || [];
   var currentFilter = 'all';
 
@@ -236,6 +240,10 @@
     b.textContent = t('badge.' + p.category);
     $('#pdTitle').textContent = title;
     $('#pdText').textContent = L(p.text);
+    var more = $('#pdMore');
+    var paras = p.details ? L(p.details) : [];
+    more.innerHTML = paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+    more.hidden = !paras.length;
     $('#pdTags').innerHTML = (p.tags || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     $('#pdTags').hidden = !(p.tags && p.tags.length);
     $('#pdActions').innerHTML = actions(p);
@@ -303,7 +311,6 @@
       it.classList.toggle('is-reached', top < mid);
     });
   }
-
   var nav = $('nav.site-nav');
   var progress = $('#progress');
   var toTop = $('#toTop');
@@ -362,6 +369,7 @@
     })();
   }
 
+  // laskurit
   function bindCounters() {
     var els = $$('[data-count]');
     if (!els.length) return;
@@ -386,6 +394,7 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
+  // kuvan kevyt kallistus kursorin mukana
   function bindPointerFx() {
     if (!finePointer || reduceMotion) return;
     $$('.tilt').forEach(function (el) {
@@ -404,6 +413,7 @@
   }
 
   function init() {
+    // kieli → päivitä dynaaminen sisältö aina kun kieli vaihtuu
     D.addEventListener('langchange', function () {
       renderProjects(false);
       startTyping();
@@ -420,6 +430,7 @@
     });
     $$('.theme-toggle').forEach(function (b) { b.addEventListener('click', toggleTheme); });
 
+    // valikko (mobiili)
     var burger = $('#menuToggle');
     var menu = $('#navMenu');
     if (burger && menu) {
