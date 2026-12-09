@@ -54,25 +54,36 @@
     </nav>
 
     <main id="main">
-        <header class="pt-12 md:pt-20">
-            <div class="container-x grid items-center gap-12 md:grid-cols-[.8fr_1.2fr] md:gap-20">
-                <div class="relative mx-auto w-full max-w-[16rem] md:mx-0 md:max-w-sm" data-seq style="--d:1">
-                    <div class="absolute inset-0 -translate-x-4 translate-y-4 rounded-[2rem] bg-accent/15" aria-hidden="true"></div>
+        <header class="relative isolate">
+            <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+                <div class="kenburns absolute inset-0">
+                    <img class="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover" data-parallax="0.22" src="images/maisema.jpeg" alt="" width="2200" height="1237" fetchpriority="high">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"></div>
+                <div class="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/25 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-bg via-bg/60 to-transparent"></div>
+            </div>
+
+            <div class="container-x grid min-h-[34rem] items-center gap-14 pb-28 pt-16 md:min-h-[40rem] lg:grid-cols-[1.1fr_.9fr] lg:pb-20 lg:pt-24">
+                <div class="text-white">
+                    <p class="mb-6 inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-md" data-seq style="--d:0" data-i18n="about.tag">Esittely</p>
+                    <h1 class="mb-6 text-5xl font-extrabold leading-[1] tracking-tight !text-white drop-shadow-[0_4px_24px_rgba(0,0,0,.35)] sm:text-7xl lg:text-[5.5rem]" data-seq style="--d:1" data-i18n="about.title">Tietoja minusta</h1>
+                    <p class="max-w-[34ch] text-xl leading-relaxed !text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,.4)] sm:text-2xl" data-seq style="--d:2" data-i18n="about.intro">Olen kiinnostunut eri laitteista sekä ohjelmoinnista ja niiden kielistä.</p>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-[16rem] sm:max-w-xs lg:mx-0 lg:ml-auto lg:max-w-sm lg:translate-y-24" data-seq style="--d:2">
+                    <div class="absolute inset-0 -rotate-6 rounded-[2rem] border border-white/30 bg-white/10 backdrop-blur-md" aria-hidden="true"></div>
+                    <div class="absolute inset-0 translate-x-5 translate-y-5 rotate-3 rounded-[2rem] bg-accent/40 blur-[1px]" aria-hidden="true"></div>
                     <div class="tilt">
                         <div class="tilt-inner">
-                            <img class="photo" src="images/Tietoja.jpeg" alt="Justus Putkonen aurinkolasit päässä taivasta vasten" data-i18n-alt="about.photoAlt" width="880" height="1100">
+                            <img class="photo !ring-white/40 shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)]" src="images/Tietoja.jpeg" alt="Justus Putkonen peilikuvassa" data-i18n-alt="about.photoAlt" width="800" height="1000">
                         </div>
                     </div>
-                </div>
-                <div>
-                    <p class="mb-5 text-sm font-semibold text-accent" data-seq style="--d:0" data-i18n="about.tag">Esittely</p>
-                    <h1 class="mb-6 text-5xl font-extrabold leading-none tracking-tight sm:text-7xl" data-seq style="--d:1" data-i18n="about.title">Tietoja minusta</h1>
-                    <p class="max-w-[36ch] text-xl leading-relaxed" data-seq style="--d:2" data-i18n="about.intro">Olen kiinnostunut eri laitteista sekä ohjelmoinnista ja niiden kielistä.</p>
                 </div>
             </div>
         </header>
 
-        <section class="pt-24 md:pt-32" id="path">
+        <section class="pt-24 md:pt-32 lg:pt-40" id="path">
             <div class="container-x">
                 <div class="section-head">
                     <h2 class="section-title" data-i18n="sec.path">Polkuni ohjelmistokehittäjäksi</h2>
@@ -198,6 +209,21 @@
                         <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span>
                         <h3 data-i18n="hobby.2.title">Urheilu</h3>
                         <p data-i18n="hobby.2.text">Pidän itseni kunnossa urheilemalla. Käyn säännöllisesti kuntosalilla ystävieni kanssa sekä pelaan sulkapalloa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="pt-24 md:pt-32" id="cta">
+            <div class="container-x">
+                <div class="relative isolate overflow-hidden rounded-3xl border border-line shadow-card">
+                    <div class="absolute inset-0 -z-10" aria-hidden="true">
+                        <img class="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover" data-parallax="0.16" src="images/maisema.jpeg" alt="" loading="lazy" width="2200" height="1237">
+                        <div class="absolute inset-0 bg-black/50"></div>
+                    </div>
+                    <div class="flex flex-col items-start gap-6 px-8 py-16 text-white sm:px-14 sm:py-24">
+                        <h2 class="max-w-[18ch] text-3xl font-extrabold !text-white sm:text-5xl" data-i18n="about.cta.title">Tehdään jotain yhdessä</h2>
+                        <p class="max-w-[48ch] text-lg !text-white/85" data-i18n="about.cta.text">Etsin mahdollisuuksia oppia ja kasvaa alan ammattilaiseksi. Kerro, mitä sinulla on mielessä.</p>
+                        <a class="btn bg-white text-slate-900 hover:bg-white/90" href="index.html#contact"><span data-i18n="about.cta.btn">Ota yhteyttä</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
                     </div>
                 </div>
             </div>

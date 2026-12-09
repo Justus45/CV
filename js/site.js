@@ -11,7 +11,7 @@
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ei tallennusta */ }
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { }
     }
   };
 
@@ -26,18 +26,25 @@
     }
     return v;
   }
-  window.jpT = t; 
+  window.jpT = t;
 
   function applyLang(next, persist) {
     lang = next === 'en' ? 'en' : 'fi';
     root.setAttribute('lang', lang);
     if (persist) store.set('jp-lang', lang);
 
-    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
-    $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
-    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
-    $$('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
-    $$('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+    var apply = function (selector, attr, setter) {
+      $$(selector).forEach(function (el) {
+        var key = el.getAttribute(attr);
+        var val = t(key);
+        if (val !== key) setter(el, val);
+      });
+    };
+    apply('[data-i18n]', 'data-i18n', function (el, v) { el.textContent = v; });
+    apply('[data-i18n-ph]', 'data-i18n-ph', function (el, v) { el.setAttribute('placeholder', v); });
+    apply('[data-i18n-aria]', 'data-i18n-aria', function (el, v) { el.setAttribute('aria-label', v); });
+    apply('[data-i18n-title]', 'data-i18n-title', function (el, v) { el.setAttribute('title', v); });
+    apply('[data-i18n-alt]', 'data-i18n-alt', function (el, v) { el.setAttribute('alt', v); });
 
     var tk = D.body.getAttribute('data-title-key');
     if (tk) D.title = t(tk);
@@ -130,16 +137,13 @@
       var el = $(href);
       if (el) {
         el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        try { history.replaceState(null, '', href); } catch (e) { /* file:// */ }
+        try { history.replaceState(null, '', href); } catch (e) { }
       }
     } else {
       location.href = href;
     }
   }
 
-  /* ---------------------------------------------------------
-     PROJEKTIT
-     --------------------------------------------------------- */
   var PROJECTS = window.PROJECTS || [];
   var currentFilter = 'all';
 
@@ -284,6 +288,7 @@
       else if (e.key === 'ArrowRight') { stepProject(1); }
     });
   }
+
   function bindChipFilter(attr, itemSelector, itemAttr) {
     var chips = $$('[' + attr + ']');
     if (!chips.length) return;
@@ -298,6 +303,7 @@
       });
     });
   }
+
   var timeline = $('.timeline');
   function updateTimeline() {
     if (!timeline) return;
@@ -311,6 +317,22 @@
       it.classList.toggle('is-reached', top < mid);
     });
   }
+
+  var parallaxEls = [];
+  function updateParallax() {
+    if (reduceMotion) return;
+    var vh = window.innerHeight;
+    parallaxEls.forEach(function (el) {
+      var box = el.parentElement.parentElement.getBoundingClientRect();
+      if (box.bottom < -200 || box.top > vh + 200) return;
+      var speed = parseFloat(el.getAttribute('data-parallax')) || 0.15;
+      var off = (box.top + box.height / 2) - vh / 2;
+      var max = box.height * 0.11;
+      var y = Math.max(-max, Math.min(max, -off * speed));
+      el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+    });
+  }
+
   var nav = $('nav.site-nav');
   var progress = $('#progress');
   var toTop = $('#toTop');
@@ -327,6 +349,7 @@
       if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
       if (toTop) toTop.classList.toggle('show', y > 700);
       updateTimeline();
+      updateParallax();
     });
   }
 
@@ -369,7 +392,6 @@
     })();
   }
 
-  // laskurit
   function bindCounters() {
     var els = $$('[data-count]');
     if (!els.length) return;
@@ -394,7 +416,6 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  // kuvan kevyt kallistus kursorin mukana
   function bindPointerFx() {
     if (!finePointer || reduceMotion) return;
     $$('.tilt').forEach(function (el) {
@@ -413,7 +434,6 @@
   }
 
   function init() {
-    // kieli → päivitä dynaaminen sisältö aina kun kieli vaihtuu
     D.addEventListener('langchange', function () {
       renderProjects(false);
       startTyping();
@@ -430,7 +450,6 @@
     });
     $$('.theme-toggle').forEach(function (b) { b.addEventListener('click', toggleTheme); });
 
-    // valikko (mobiili)
     var burger = $('#menuToggle');
     var menu = $('#navMenu');
     if (burger && menu) {
@@ -464,6 +483,7 @@
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 
+    parallaxEls = $$('[data-parallax]');
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     onScroll();

@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   :root,
   :root[data-theme="light"] {
@@ -163,7 +164,6 @@
     #navMenu a[aria-current]::after { @apply left-3.5 right-auto w-[18px]; bottom: 6px; }
   }
 
-  /* ---------------- NAPIT, CHIPIT, MERKIT ---------------- */
   .btn {
     @apply inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-transparent px-6 py-3.5 text-base font-semibold leading-tight;
     transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
@@ -253,10 +253,12 @@
 
   .fact strong { @apply font-display text-3xl font-extrabold tracking-tight text-ink; font-variant-numeric: tabular-nums; }
 
+  .kenburns { animation: kenburns 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes kenburns { from { transform: scale(1.1); } to { transform: scale(1); } }
+
   [data-seq] { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-  /* ---------------- PROJEKTIT ---------------- */
   .project-card {
     @apply flex flex-col overflow-hidden rounded-3xl border border-line bg-surface;
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
