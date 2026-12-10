@@ -48,7 +48,7 @@ window.PROJECTS = [
   {
     id: 'valuuttavahti',
     category: 'school',
-    image: 'images/valuuttavahti.png',
+    image: 'images/Valuuttavahti.png',
     title: { fi: 'Valuuttamuuntaja', en: 'Currency converter' },
     text: {
       fi: 'React-sovellus valuuttojen muuntamiseen EKP:n kursseilla. Kurssihistoria pylväsdiagrammina ja muunnosten tallennus.',
@@ -72,7 +72,7 @@ window.PROJECTS = [
   {
     id: 'saasovellus',
     category: 'school',
-    image: 'images/saasovellus.png',
+    image: 'images/Saasovellus.png',
     title: { fi: 'Sääsovellus', en: 'Weather app' },
     text: {
       fi: 'React-sovellus, joka hakee kaupungin nykyisen sään ja 3 päivän ennusteen Open-Meteo-rajapinnoista.',
