@@ -90,6 +90,7 @@
   .section-title { @apply text-3xl font-extrabold sm:text-4xl; }
   .section-lead { @apply mt-3 text-lg; }
 
+  /* ---------------- NAV ---------------- */
   .site-nav {
     @apply sticky top-0 z-[100] border-b border-transparent bg-bg/80 backdrop-blur-md;
     transition: border-color .25s ease, background-color .25s ease;
@@ -243,12 +244,16 @@
     @apply absolute z-[2] flex items-center gap-2.5 whitespace-nowrap rounded-2xl border border-line bg-surface/90 px-3.5 py-2.5 text-sm font-semibold shadow-card backdrop-blur-md;
   }
   .hero-chip svg { @apply h-[18px] w-[18px] shrink-0 text-accent; }
-  .hero-chip--a { left: -1.6rem; bottom: 5rem; }
-  .hero-chip--b { right: -1.3rem; top: 4.5rem; }
+  .hero-chip--a { left: .75rem; bottom: .75rem; }
+  .hero-chip--b { right: .75rem; top: .75rem; }
   .hero-chip--b svg { @apply text-signal; }
-  @media (max-width: 1023px) {
-    .hero-chip--a { left: auto; right: -0.9rem; bottom: 2.5rem; }
-    .hero-chip--b { display: none; }
+  @media (max-width: 400px) {
+    .hero-chip { @apply gap-2 px-3 py-2 text-xs; }
+    .hero-chip svg { @apply h-4 w-4; }
+  }
+  @media (min-width: 1280px) {
+    .hero-chip--a { left: -1.6rem; bottom: 5rem; }
+    .hero-chip--b { right: -1.3rem; top: 4.5rem; }
   }
 
   .fact strong { @apply font-display text-3xl font-extrabold tracking-tight text-ink; font-variant-numeric: tabular-nums; }

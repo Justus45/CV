@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
+  /* Teema ja kieli ennen ensimmäistä piirtoa (ei välähdystä) */
   (function () {
     var d = document.documentElement, th, l;
     try { th = localStorage.getItem('jp-theme'); l = localStorage.getItem('jp-lang'); } catch (e) {}
@@ -56,13 +57,28 @@
     <main id="main">
         <header class="pt-12 md:pt-20" id="home">
             <div class="container-x">
-                <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
-                    <div>
-                        <h1 class="mb-5 text-[3.4rem] font-extrabold leading-[1] tracking-tight sm:text-7xl lg:text-[5.4rem]" data-seq style="--d:1" aria-label="Justus Putkonen"><span class="block" aria-hidden="true">Justus</span><span class="block text-accent" aria-hidden="true">Putkonen</span></h1>
-                        <p class="mb-7 flex min-h-[1.8em] items-center text-lg font-semibold text-ink sm:text-xl" data-seq style="--d:2">
+                <div class="grid gap-x-10 gap-y-8 md:grid-cols-[1.1fr_.9fr] md:grid-rows-[1fr_auto_auto_1fr] md:gap-y-0 lg:grid-cols-[1.15fr_.85fr] lg:gap-x-16">
+                    <div class="md:col-start-1 md:row-start-2">
+                        <p class="hero-status mb-7" data-seq style="--d:0"><span data-i18n="hero.status">Avoin uusille mahdollisuuksille</span></p>
+                        <h1 class="mb-5 text-[3.4rem] font-extrabold leading-[1] tracking-tight sm:text-7xl md:text-6xl lg:text-[5.4rem]" data-seq style="--d:1" aria-label="Justus Putkonen"><span class="block" aria-hidden="true">Justus</span><span class="block text-accent" aria-hidden="true">Putkonen</span></h1>
+                        <p class="flex min-h-[1.8em] items-center text-lg font-semibold text-ink sm:text-xl" data-seq style="--d:2">
                             <span class="sr-only" data-i18n="hero.role">Web Developer &amp; Designer</span>
                             <span class="role-line" aria-hidden="true"><span id="typed">Web Developer &amp; Designer</span><span class="cursor"></span></span>
                         </p>
+                    </div>
+
+                    <div class="relative mx-auto w-full max-w-lg md:col-start-2 md:row-span-4 md:row-start-1 md:max-w-none md:self-center lg:ml-auto lg:max-w-md" data-seq style="--d:2">
+                        <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] bg-accent/15 sm:translate-x-4 sm:translate-y-4 sm:rounded-[2rem]" aria-hidden="true"></div>
+                        <div class="tilt">
+                            <div class="tilt-inner">
+                                <img class="photo aspect-[5/4] rounded-[1.75rem] object-[50%_36%] sm:rounded-[2rem] md:aspect-[4/5] md:object-center" src="images/justus.jpeg" alt="Justus Putkonen" data-i18n-alt="hero.photoAlt" width="880" height="1100">
+                                <div class="hero-chip hero-chip--a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span data-i18n="hero.chip.school">Savon ammattiopisto</span></div>
+                                <div class="hero-chip hero-chip--b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-i18n="hero.chip.focus">Web &amp; käyttöliittymät</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-start-1 md:row-start-3 md:mt-7">
                         <div class="space-y-4" data-seq style="--d:3">
                             <p class="max-w-[58ch] text-[1.06rem]" data-i18n="hero.p1">Olen 18-vuotias ohjelmistokehittäjäopiskelija Savon ammattiopistosta. Intohimonani on rakentaa selkeitä, toimivia ja visuaalisesti viimeisteltyjä käyttöliittymiä.</p>
                             <p class="max-w-[58ch] text-[1.06rem]" data-i18n="hero.p2">Tulen erikoistumaan opinnoissani nykyaikaisiin web-teknologioihin ja käyttöliittymäsuunnitteluun. Nautin siitä, kun saan luoda ratkaisuja, jotka eivät ainoastaan näytä hyviltä, vaan myös toimivat luotettavasti ja tarjoavat käyttäjälle sujuvan kokemuksen.</p>
@@ -72,18 +88,7 @@
                             <a class="btn btn--ghost" href="#contact"><span data-i18n="hero.cta.contact">Ota yhteyttä</span></a>
                         </div>
                     </div>
-                    <div class="relative order-first mx-auto w-full max-w-[16rem] sm:max-w-sm lg:order-none lg:max-w-md" data-seq style="--d:2">
-                        <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-accent/15" aria-hidden="true"></div>
-                        <div class="tilt">
-                            <div class="tilt-inner">
-                                <img class="photo" src="images/justus.jpeg" alt="Justus Putkonen" data-i18n-alt="hero.photoAlt" width="880" height="1100">
-                                <div class="hero-chip hero-chip--a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span data-i18n="hero.chip.school">Savon ammattiopisto</span></div>
-                                <div class="hero-chip hero-chip--b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-i18n="hero.chip.focus">Web &amp; käyttöliittymät</span></div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-
                 <dl class="mt-16 grid divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0" data-seq style="--d:5">
                     <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="9" data-count-projects>9</strong><span class="text-[.95rem] text-muted" data-i18n="facts.projects">projektia</span></div>
                     <div class="fact flex items-baseline gap-3 px-6 py-5"><strong data-count="21">21</strong><span class="text-[.95rem] text-muted" data-i18n="facts.weeks">viikkoa työelämäkokemusta</span></div>
@@ -209,7 +214,7 @@
                     <a href="https://github.com/Justus45" class="social-link" target="_blank" rel="noopener">
                         <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span><span>GitHub</span>
                     </a>
-                    <a href="https://linkedin.com/in/yourusername" class="social-link" target="_blank" rel="noopener">
+                    <a href="https://www.linkedin.com/in/justus-putkonen-97aab4452/" class="social-link" target="_blank" rel="noopener">
                         <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></span><span>LinkedIn</span>
                     </a>
                     <a href="mailto:justusit3@gmail.com" class="social-link">
@@ -300,6 +305,8 @@
                     note.classList.add('form-note--error');
                 });
         }
+
+        // Viestitekstit valitun kielen mukaan (varakielenä suomi)
         function jpText(key, fallback) {
             return (window.jpT && window.jpT(key)) || fallback;
         }
